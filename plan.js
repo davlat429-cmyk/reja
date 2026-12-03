@@ -41,7 +41,7 @@ app.post("/create-item", (req, res) => {
 });
 
 app.get("/portfolio", function (req, res) {
-    res.render('portfolio', { user:user });
+    res.render('portfolio', { user: user });
 });
 
 
