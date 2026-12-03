@@ -2,6 +2,16 @@ console.log("web serverni boshlash");
 const express = require("express");
 const app = express(); 
 const http = require("http")
+const fs = require("fs");
+
+let user;
+fs.readFile("database/user.json", "utf8", (err, data) => {
+    if(err) {
+        console.log("ERROE:", err);
+    } else {
+        user = JSON.parse(data)
+    }
+});
 
 //1- Kirish
 app.use(express.static("public"));
@@ -30,8 +40,8 @@ app.post("/create-item", (req, res) => {
     res.json({ test: "successlar"});
 });
 
-app.get("/", function (req, res) {
-    res.render('harid');
+app.get("/portfolio", function (req, res) {
+    res.render('portfolio', { user:user });
 });
 
 
@@ -44,7 +54,7 @@ app.get("/gift", function (req, res){
 });
 
 const server = http.createServer(app);
-let PORT = 3005;
+let PORT = 3006;
 server.listen(PORT, function (){
     console.log(`The sever is running successfully on port: ${PORT}`);
 });
