@@ -1,6 +1,6 @@
 
 
-// // A TASK
+// A TASK
 
 // console.log ("train task ishga tushdi!");
 
@@ -17,45 +17,47 @@
 // let result = countLetter("e", "engineer") 
 //     console.log("javob", result);
 
+// task tugadi
 
-console.log(" Unlimited memory");
-const list = [
-    "peace and concentration are the same thing", //0-20
-    "conflicts are the opposite of focus", // 20-30
-    "nothing works if you dont practice it", // 30-40
-    "every excuse you accept makes u weaker", // 40-50
-    "you are not a tree, change yourself", // 60
-];
+
+// console.log(" Unlimited memory");
+// const list = [
+//     "peace and concentration are the same thing", //0-20
+//     "conflicts are the opposite of focus", // 20-30
+//     "nothing works if you dont practice it", // 30-40
+//     "every excuse you accept makes u weaker", // 40-50
+//     "you are not a tree, change yourself", // 60
+// ];
 
 
 //SYNC FUNCTION
 
 
-function giveAdvice(a, callback) {
-    if(typeof a !== "number") callback("iltimos faqatgina raqam", null);
-    else if(a <= 20) callback(null, list[0]);
-    else if(a > 20 && a <= 30) callback(null, list[1]);
-    else if(a > 30 && a <= 40) callback(null, list[2]);
-    else if(a > 40 && a <= 50) callback(null, list[3]);
-    else if(a > 50 && a <= 60) callback(null, list[4]);
-    else {
+// function giveAdvice(a, callback) {
+//     if(typeof a !== "number") callback("iltimos faqatgina raqam", null);
+//     else if(a <= 20) callback(null, list[0]);
+//     else if(a > 20 && a <= 30) callback(null, list[1]);
+//     else if(a > 30 && a <= 40) callback(null, list[2]);
+//     else if(a > 40 && a <= 50) callback(null, list[3]);
+//     else if(a > 50 && a <= 60) callback(null, list[4]);
+//     else {
 //         setTimeout(function () {
 //             callback(null, list[1]);
 //         }, 5000); 
-          setInterval(function () {                  //set interval fqt callback uchun
-            callback(null, list[4]);
-        }, 1000); 
-    }
-}
+//           setInterval(function () {                  //set interval fqt callback uchun
+//             callback(null, list[4]);
+//         }, 1000); 
+//     }
+// }
 
-console.log('bu yerdan otdi 0');
-giveAdvice(70, (err, data) => {
-    if (err) console.log('ERROR:', err);
-    else {
-         console.log("javob:", data);
-    }
-});
-console.log('bu yerdanham 1');
+// console.log('bu yerdan otdi 0');
+// giveAdvice(70, (err, data) => {
+//     if (err) console.log('ERROR:', err);
+//     else {
+//          console.log("javob:", data);
+//     }
+// });
+// console.log('bu yerdanham 1');
 
 
 // ASYNC FUNCZTION
