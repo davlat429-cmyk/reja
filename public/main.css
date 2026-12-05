@@ -251,7 +251,7 @@ border-radius: 50%;
 
 .main_image {
     border-radius: 8px;
-    margin-top: 10px;
+    margin-top: 0px;
     width: 320px;
     height: 370px;
     border-radius: 50%;
@@ -391,9 +391,9 @@ background-color: #e5e5e5;
     transition: 0.5s;
 }
 
+/* right frame  */
 
-
-.menu_1_1 {
+/* .menu_1_1 {
     text-decoration: none;
     margin-top: 70px;
   margin-bottom: 150px;
@@ -405,10 +405,31 @@ background-color: #e5e5e5;
   gap: 10px;
   padding: 4px 4px;
   border-radius: 50%;
-  color: rgb(54, 14, 77);
+  color: rgb(112, 41, 153);
   text-decoration: none;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition:  0.3s,  0.3s, 0.3s;
+
+} */
+
+.menu_1_1 {
+  margin-top: 70px;
+  margin-bottom: 150px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;                 /* doira qiladi */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  display: flex;                      /* o'rtaga joylash */
+  justify-content: center;            /* ← → gorizontal */
+  align-items: center;
+   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -427,20 +448,30 @@ background-color: #e5e5e5;
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-direction: column;
 }
 
 .menu {
-  width: 40px;
+     width: 40px;
   height: 40px;
-  display: flex;
-  position: relative;
+  background: #fff;
+  border-radius: 50%;                 /* doira qiladi */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  display: flex;                      /* o'rtaga joylash */
+  justify-content: center;            /* ← → gorizontal */
   align-items: center;
+   background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition:  0.3s,  0.3s, 0.3s;
+
+ 
   gap: 10px;
-  padding: 4px 4px;
-  border-radius: 50%;
-  color: rgb(54, 14, 77);
+  
   text-decoration: none;
   font-weight: 600;
   margin-top: 30px;
