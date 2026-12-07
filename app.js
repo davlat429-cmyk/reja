@@ -1,17 +1,13 @@
 console.log("web serverni boshlash");
 const express = require("express");
 const app = express(); 
-const http = require("http")
-const fs = require("fs");
 
-let user;
-fs.readFile("database/user.json", "utf8", (err, data) => {
-    if(err) {
-        console.log("ERROR:", err);
-    } else {
-        user = JSON.parse(data)
-    }
-});
+
+
+
+
+//Mongo DB chaqirish
+const db = require("./server").db();
 
 //1- Kirish
 app.use(express.static("public"));
@@ -53,10 +49,6 @@ app.get("/", function (req, res){
 //     res.end("<h1>sizga sovga olib keldimm</h1>");
 // });
 
-const server = http.createServer(app);
-let PORT = 3005;
-server.listen(PORT, function () {
-    console.log(`The sever is running successfully on port: ${PORT}, http://localhost:${PORT}`);
-});
+module.exports = app;
 
 

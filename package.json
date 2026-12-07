@@ -5,7 +5,7 @@
   "main": "plan.js",
   "scripts": {
     "start": "node plan.js",
-    "dev": "nodemon plan.js",
+    "dev": "nodemon server.js",
     "train": "nodemon train.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -16,6 +16,7 @@
     "ejs": "^7.0.2",
     "express": "^4.21.2",
     "merge-descriptors": "^1.0.3",
+    "mongodb": "^4.17.2",
     "nodemon": "^3.1.14",
     "setInterval": "^0.4.9"
   }
