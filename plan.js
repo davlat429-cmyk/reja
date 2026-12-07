@@ -40,23 +40,23 @@ app.post("/create-item", (req, res) => {
     res.json({ test: "successlar"});
 });
 
-app.get("/portfolio", function (req, res) {
-    res.render('portfolio', { user: user });
-});
+// app.get("/portfolio", function (req, res) {
+//     res.render('portfolio', { user: user });
+// });
 
 
 
-app.get("/hello", function (req, res){
-    res.end(`<h1 style="background:red">Salom dunyo by Jayce</h1>`);
+app.get("/", function (req, res){
+    res.render("reja");
 });
-app.get("/gift", function (req, res){
-    res.end("<h1>sizga sovga olib keldimm</h1>");
-});
+// app.get("/gift", function (req, res){
+//     res.end("<h1>sizga sovga olib keldimm</h1>");
+// });
 
 const server = http.createServer(app);
-let PORT = 3006;
-server.listen(PORT, function (){
-    console.log(`The sever is running successfully on port: ${PORT}`);
+let PORT = 3005;
+server.listen(PORT, function () {
+    console.log(`The sever is running successfully on port: ${PORT}, http://localhost:${PORT}`);
 });
 
 

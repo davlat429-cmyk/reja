@@ -1,6 +1,23 @@
+// TASK B -> raqam va harflar ichidan malumotni ajratish uchun
 
 
-// A TASK
+
+function countDigits(aralash){
+        let count = 0;
+        let numbers = "0123456789";
+        for (let i = 0; i < aralash.length; i++) {
+             if (numbers.includes(aralash[i])) {
+            count++;
+        }
+    }
+    return count;
+};
+let result = countDigits("adsjnfdsja1asjkdf2akj3fns5ads6jk7") 
+    console.log("javob", result);
+
+
+
+// A TASK  -> 2ta parametrning ichidan qidirish uchun
 
 // console.log ("train task ishga tushdi!");
 
