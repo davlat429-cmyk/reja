@@ -4,6 +4,7 @@
   "description": "bizning birinchi loyihamiz",
   "main": "plan.js",
   "scripts": {
+    "predev": "lsof -ti:3006 | xargs kill -9 || true",
     "start": "node plan.js",
     "dev": "nodemon server.js",
     "train": "nodemon train.js",
