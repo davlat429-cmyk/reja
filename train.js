@@ -1,19 +1,72 @@
+// TASK C 
+const moment = require("moment");
+class Shop {
+    static #menu = ["cola", "lagmon", "non"]
+    static #lagmon = 5
+    static #non = 9
+    static #cola = 7
+
+
+    constructor(product, quantity, time) {
+        this.product = product;
+        this.quantity = quantity;
+        this.time = time
+        this.time = moment().format("HH:mm:ss");
+    }
+    productLeft() {
+        console.log(`hozirda ${this.time} menyumizda ${Shop.#menu} bor,\n lagmon ${Shop.#lagmon} ta bor, \n non ${Shop.#non} ta bor, \n cola ${Shop.#cola}ta bor`)
+    }
+
+    buyProduct() {
+        if (this.product==="lagmon") {
+            Shop.#lagmon -= this.quantity
+            console.log(`siz sotib oldingiz ${this.quantity} ${this.product}. Hozir ${this.time} yana ${Shop.#lagmon} ${this.product} qoldi`)
+        } else if (this.product==="non") {
+            Shop.#non -= this.quantity
+            console.log(`siz sotib oldingiz ${this.quantity} ${this.product}. Hozir ${this.time} yana ${Shop.#non} ${this.product} qoldi`)
+        }
+    }
+    addProduct() {
+        if (this.product==="lagmon") {
+            Shop.#lagmon += this.quantity
+            console.log(`yana ${this.quantity} ${this.product} tayyor. Hozir ${this.time} yana ${Shop.#lagmon} ${this.product} mavjud`);
+        }
+    }
+}
+
+
+
+const shop = new Shop();
+const lagmon = new Shop("lagmon", 4, "");
+const non = new Shop("non",5,"");
+
+shop.productLeft();
+lagmon.buyProduct();
+lagmon.addProduct();
+// non.buyProduct();
+
+
+
+
+
+
+
 // TASK B -> raqam va harflar ichidan malumotni ajratish uchun
 
 
 
-function countDigits(aralash){
-        let count = 0;
-        let numbers = "0123456789";
-        for (let i = 0; i < aralash.length; i++) {
-             if (numbers.includes(aralash[i])) {
-            count++;
-        }
-    }
-    return count;
-};
-let result = countDigits("adsjnfdsja1asjkdf2akj3fns5ads6jk7") 
-    console.log("javob", result);
+// function countDigits(aralash){
+//         let count = 0;
+//         let numbers = "0123456789";
+//         for (let i = 0; i < aralash.length; i++) {
+//              if (numbers.includes(aralash[i])) {
+//             count++;
+//         }
+//     }
+//     return count;
+// };
+// let result = countDigits("adsjnfdsja1asjkdf2akj3fns5ads6jk7") 
+//     console.log("javob", result);
 
 
 

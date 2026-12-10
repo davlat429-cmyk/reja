@@ -8,6 +8,7 @@ const app = express();
 
 //Mongo DB chaqirish
 const db = require("./server").db();
+const mongodb = require("mongodb");
 
 //1- Kirish
 app.use(express.static("public"));
@@ -24,24 +25,29 @@ app.set("view engine", "ejs");
 
 //4-Routing
 
-// app.get("/hello", function (req, res){
-//     res.end(`<h1 style="background:red">Salom dunyo by Jayce</h1>`);
-// });
-// app.get("/gift", function (req, res){
-//     res.end("<h1>sizga sovga olib keldim</h1>");
-// });
 app.post("/create-item", (req, res) => {
     console.log("user enetered /create-item");
     const new_reja = req.body.reja;
     db.collection("plans").insertOne({reja: new_reja}, (err, data) => {
-        if(err) {
-            console.log(err);
-            res.end('something went wrong qayta tekshir');
-        } else {
-            res.end("succesfully added malades");
-        }
+        // if(err) {
+        //     console.log(err);
+        //     res.end('something went wrong qayta tekshir');
+        // } else {
+        //     res.end("succesfully added malades");
+        // }
+        console.log(data.ops);
+        res.json(data.ops[0]);
     });
-    
+});
+
+
+//delete-item
+app.post("/delete-item", (req, res) => {
+    const id = req.body.id;
+    db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id)},
+    function(err, data){
+        res.json({state: "success" });
+    })
 });
 
 
@@ -64,9 +70,7 @@ app.get("/", function (req, res){
         }
     });  
 });
-// app.get("/gift", function (req, res){
-//     res.end("<h1>sizga sovga olib keldimm</h1>");
-// });
+
 
 module.exports = app;
 
