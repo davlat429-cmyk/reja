@@ -1,5 +1,6 @@
 // console.log("frontEnd JS ishga tushdi");
 
+
 function itemTemplate(item) {
     return `
         <li class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
@@ -53,7 +54,31 @@ document.addEventListener("click", function (e) {
 
     //edit operations
     if(e.target.classList.contains("edit-me")) {
-        alert("siz edit qildingiz");
+        let userInput = prompt(
+            "siz edit qildingiz",
+            e.target.parentElement.parentElement.querySelector(".item-text").innerHTML
+        );
+        if(userInput) {
+            axios.post("/edit-item", {
+                id: e.target.getAttribute("data-id"),
+                group: userInput,
+            })
+            .then(response => {
+                console.log(response.data);
+                e.target.parentElement.parentElement.querySelector(
+                    ".item-text"
+                ).innerHTML = userInput;
+            })
+            .catch(err => {
+                console.log("iltimos qaytadan harakat qling! ");
+            });
+        } 
     }
-}) 
+});
 
+document.getElementById("clean-all").addEventListener("click", function (){
+    axios.post("/delete-all", {delete_all: true }).then(response => {
+        alert(response.data.state);
+        document.location.reload();
+    })
+})

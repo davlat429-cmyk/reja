@@ -51,6 +51,28 @@ app.post("/delete-item", (req, res) => {
 });
 
 
+//edit-item
+app.post("/edit-item", (req, res) => {
+    const data = req.body;
+    console.log(data);
+    db.collection("plans").findOneAndUpdate(
+    {_id: new mongodb.ObjectId(data.id)},
+    { $set: { reja: data.group } },
+    function(err, data) {
+        res.json({ state: "success" });
+    });
+})
+
+
+//delete-all
+app.post("/delete-all", (req,res) => {
+    if(req.body.delete_all) {
+        db.collection("plans").deleteMany(function() {
+            res.json({ state: "hamma rejalar ochirildi" });
+        });
+    }
+})
+
 // app.get("/portfolio", function (req, res) {
 //     res.render('portfolio', { user: user });
 // });
