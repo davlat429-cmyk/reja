@@ -103,13 +103,6 @@ h1 {
   height: 80px;
 }
 
-/* Telefon uchun: input va tugma ustma-ust */
-@media (max-width: 500px) {
-  .add-form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
 
 dialog {
   width: 380px;
@@ -166,4 +159,112 @@ dialog::backdrop {
 .item-text{
   font-size: larger;
 }
+
+
+
+/* Telefon ekranlari uchun moslashuvchan (Responsive) dizayn */
+@media (max-width: 576px) {
+  }
+  .container {
+    margin-top: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  h1, .display-4 {
+    /* display: inline-block; */
+    margin-top: 5px;
+    font-size: 1.35rem !important;
+    text-align: center;
+    margin-bottom: 12px;
+    background-color:rgb(207, 244, 252);
+    border-radius: 14px;
+    border-color: rgb(158, 234, 249);
+    box-shadow: 0 0 0 3px rgba(91, 151, 247, 0.3);
+    border: 0.3px solid #ccc;
+    
+    
+  }
+
+  /* 1. Input va "Yangi reja qoshish" tugmasi orasini ochish */
+  #create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Input va tugma orasidagi masofa */
+    margin-bottom: 16px;
+    height: 103px;
+  }
+
+  #create-field {
+    width: 100%;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  #create-form button {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    height: 40px;
+  }
+
+  /* 2. List qatorlarini ixcham qilish (ko'proq reja sig'ishi uchun) */
+  #item-list {
+    padding-bottom: 20px !important;
+  }
+
+  .list-group-item {
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap !important; /* Tugmalar pastga tushib ketmasligi uchun */
+    gap: 8px;
+  }
+
+  /* 3. Reja matni kichikroq va ixcham */
+  .item-text {
+    font-size: 14px !important;
+    line-height: 1.3;
+    word-break: break-word;
+    flex: 1;
+  }
+
+  /* 4. Ozgartirish va Ochirish tugmalarini ixcham qilish */
+  .list-group-item > div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0; /* Tugmalar siqilib ketmasligi uchun */
+  }
+
+  .edit-me,
+  .delete-me {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    height: auto !important;
+    width: auto !important;
+  }
+
+  /* Inline tahrirlash inputi */
+  .inline-edit-input {
+    font-size: 14px !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Modal va Clean All tugmasi */
+  .confirmModal {
+    width: 90%;
+    max-width: 320px;
+    padding: 14px;
+  }
+
+  #clean-all {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    height: 40px;
+  }
 
