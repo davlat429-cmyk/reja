@@ -44,7 +44,7 @@ app.post("/create-item", (req, res) => {
 //delete-item
 app.post("/delete-item", (req, res) => {
     const id = req.body.id;
-    db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id)},
+    db.collection("plans").deleteOne({ _id: new mongodb.ObjectId(id) },
     function(err, data){
         res.json({state: "success" });
     })
@@ -57,7 +57,7 @@ app.post("/edit-item", (req, res) => {
     console.log(data);
     db.collection("plans").findOneAndUpdate(
     {_id: new mongodb.ObjectId(data.id)},
-    { $set: { reja: data.group } },
+    { $set: { reja: data.new_input } },
     function(err, data) {
         res.json({ state: "success" });
     });

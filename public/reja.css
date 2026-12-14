@@ -3,37 +3,71 @@
 }
 
 body {
-  padding: 0 20px; margin: 0; font-family: "Inter", Arial, sans-serif; background: #b8b9d0; /* kulrang-binafsha fon */
+  padding: 0 20px;
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: #bcbdf1; /* kulrang-binafsha fon */
 }
 
 h1 {
-  padding: 10px 0; margin: 0; font-size: 42px; font-weight: 300; /* ingichka shrift */
-  text-align: center; text-transform: uppercase; color: #222;
+  padding: 10px 0;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 300; /* ingichka shrift */
+  text-align: center;
+  text-transform: uppercase;
+  color: #222;
 }
 
 .container {
-  max-width: 730px; margin: 0 auto; /* sahifa o'rtasiga qo'yadi */
+  display: inline;
+  /* flex-direction: column; */
+  padding: 0;
+  max-width: 900px;
+  margin-left: 0px; /* sahifa o'rtasiga qo'yadi */
 }
 
 /* Input va ko'k tugma joylashgan quti */
 .add-form {
+  height: 80px;
+  width: 100%;
   display: flex; /* input va tugma yonma-yon */
-  align-items: center; gap: 10px; padding: 12px; border-radius: 4px; background: #efefef;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 4px;
+  background: #efefef;
 }
 
 .input {
   flex: 1; /* qolgan hamma joyni egallaydi */
-  padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; outline: none;
+  padding: 7px 9px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  outline: none;
+  height: 50px;
 }
 
 .input:focus {
-  border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* ko'k nur */
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* ko'k nur */
 }
 
 /* Ikkala tugma uchun umumiy stil */
 .btn {
-  padding: 8px 14px; border: none; border-radius: 20px; /* yumaloq tugma */
-  font-size: 14px; color: #fff; transition: background 0.2s, transform 0.2s; cursor: pointer;
+  height: 50px;
+  width: 100px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px; /* yumaloq tugma */
+  font-size: 14px;
+  color: #fff;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  cursor: pointer;
+  
 }
 
 .btn:hover {
@@ -41,11 +75,18 @@ h1 {
 }
 
 .btn-blue {
-  background: #2f80ed;
+  height: 50px ;
+  color: white;
+  border-radius: 12px;
+  background: #4894f6;
+  box-shadow: #b8b9d0;
+  border: 2px solid transparent; 
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 
 .btn-blue:hover {
   background: #1f6dd6;
+  transform: translateY(-2px);
 }
 
 .btn-red {
@@ -55,11 +96,74 @@ h1 {
 
 .btn-red:hover {
   background: #bf2f3b;
+  transform: translateY(-2px);
+}
+#clean-all{
+  width: 200px;
+  height: 80px;
 }
 
 /* Telefon uchun: input va tugma ustma-ust */
 @media (max-width: 500px) {
   .add-form {
-    flex-direction: column; align-items: stretch;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
+
+dialog {
+  width: 380px;
+  padding: 25px;
+  border: none;
+  border-radius: 12px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.cancel-btn {
+  width: 160px;
+  height: 60px ;
+  border-radius: 10px;
+  /* background: transparent; */
+  border: 2px solid transparent; 
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+
+}
+
+.cancel-btn:hover {
+  background-color: #4894f6;
+  transition: 0.5s;
+}
+.confirm-btn {
+  width: 160px;
+  height: 60px ;
+  border-radius: 10px;
+  border: 2px solid transparent; 
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.confirm-btn:hover {
+  background-color: #e11111;
+  transition: 0.5s;
+}
+
+/* Qator o'chayotganda silliq yo'qolishi uchun */
+.list-group-item {
+  height: 70px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.removing {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.inline-edit-input{
+  height: 45px;
+  font-size: larger;
+}
+.item-text{
+  font-size: larger;
+}
+
