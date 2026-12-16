@@ -154,7 +154,6 @@ dialog::backdrop {
 }
 .inline-edit-input{
   height: 45px;
-  font-size: larger;
 }
 .item-text{
   font-size: larger;
@@ -256,6 +255,8 @@ dialog::backdrop {
 
   /* Modal va Clean All tugmasi */
   .confirmModal {
+    /* display: flex;
+    flex-direction: row; */
     width: 90%;
     max-width: 320px;
     padding: 14px;
@@ -267,4 +268,10 @@ dialog::backdrop {
     font-size: 14px;
     height: 40px;
   }
+.cancel-btn{
+  width: 140px;
 
+}
+.confirm-btn{
+  width: 140px;
+}

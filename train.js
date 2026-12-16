@@ -1,19 +1,33 @@
-// TASK D
-let checkConetent = function(a,b) {
-    
-    if (a.length !== b.length)
-        {return false;}
-    let qoldiq = b;
-    for(let i = 0; i < a.length; i++) {
-        let c = a[i]
-        let d = qoldiq.indexOf(c)
-        if(d === -1) {return false;}
-        qoldiq = qoldiq.slice(0, d) + qoldiq.slice(d + 1);
+// TASK F
+let findDoublers = function(a) {
+let word = a
+    for(let i = 0; i < a.length; i++){
+        let b = a[i]
+        let c = word.indexOf(b, i + 1)
+        if(c !== -1) {return true;}
     }
-    return true;
+    return false;
 }
-let result = checkConetent("saman", "manas")
-console.log("natija",result)
+
+let result = findDoublers('apple')
+console.log("natija", result)
+
+// TASK D
+// let checkConetent = function(a,b) {
+    
+//     if (a.length !== b.length)
+//         {return false;}
+//     let qoldiq = b;
+//     for(let i = 0; i < a.length; i++) {
+//         let c = a[i]
+//         let d = qoldiq.indexOf(c)
+//         if(d === -1) {return false;}
+//         qoldiq = qoldiq.slice(0, d) + qoldiq.slice(d + 1);
+//     }
+//     return true;
+// }
+// let result = checkConetent("saman", "manas")
+// console.log("natija",result)
 
 //  function countLetter(letter, word){
 //         let count = 0;
