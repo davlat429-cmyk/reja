@@ -1,16 +1,33 @@
-// TASK F
-let findDoublers = function(a) {
-let word = a
-    for(let i = 0; i < a.length; i++){
-        let b = a[i]
-        let c = word.indexOf(b, i + 1)
-        if(c !== -1) {return true;}
-    }
-    return false;
-}
+//TASK K
 
-let result = findDoublers('apple')
+let countVowels = function(d) {
+    let vowels = ["a", "e", "i", "o", "u"];
+    let count = 0;
+
+    for(let i = 0; i < d.length; i++) { 
+        let b = d[i]
+        let c = vowels.indexOf(b,)
+        if(c !== -1) {count++} }
+    return count
+}
+let result = countVowels('olma')
 console.log("natija", result)
+
+
+
+// TASK F
+// let findDoublers = function(a) {
+// let word = a
+//     for(let i = 0; i < a.length; i++){
+//         let b = a[i]
+//         let c = word.indexOf(b, i + 1)
+//         if(c !== -1) {return true;}
+//     }
+//     return false;
+// }
+
+// let result = findDoublers('apple')
+// console.log("natija", result)
 
 // TASK D
 // let checkConetent = function(a,b) {
